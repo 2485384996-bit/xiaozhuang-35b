@@ -1,3 +1,4 @@
 *.safetensors filter=lfs diff=lfs merge=lfs -text
 *.jsonl -text
 *.sh text eol=lf
+*.gguf filter=lfs diff=lfs merge=lfs -text
