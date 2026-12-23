@@ -191,7 +191,7 @@ def execute(args,directory):
     if layered:
         stats.update(history_layers=args.history_layers,tail_mix=args.tail_mix,
                      engine_sha256=hashlib.sha256((engine/'llama.dll').read_bytes()).hexdigest(),
-                     table_sha256=hashlib.sha256(args.table.read_bytes()).hexdigest())
+                     table_sha256=None if args.mode=='split0' else hashlib.sha256(args.table.read_bytes()).hexdigest())
     if args.elastic:
         stats.update(elastic=True,planned_gpu_slots=ng,planned_slots=pool,memory_drill=args.memory_drill,
                      reserve_mib=args.reserve_mib,initial_ram_mib=avail,initial_commit_mib=commit,vram_reserve_mib=args.vram_reserve_mib)
