@@ -1,5 +1,7 @@
 # 小庄 35B · 角色对话 DPO224
 
+[Hugging Face](https://huggingface.co/lougic/Xiaozhuang-35B-DPO224-LoRA) · [下载 DPO224 · PEFT](https://huggingface.co/lougic/Xiaozhuang-35B-DPO224-LoRA/resolve/b46ae88d7cb19e6531f7e7500649209b7f79c64c/adapter_model.safetensors) · [GGUF LoRA](https://huggingface.co/lougic/Xiaozhuang-35B-DPO224-LoRA/resolve/b46ae88d7cb19e6531f7e7500649209b7f79c64c/xz224-r64-f16.gguf) · [版本文件 · dpo224](https://huggingface.co/lougic/Xiaozhuang-35B-DPO224-LoRA/tree/dpo224)
+
 [English](README.en.md) · [训练步骤](training.csv) · [同题采样](sampling.csv) · [校验清单](WEIGHTS.sha256) · [原训练代码](https://github.com/2485384996-bit/xiaozhuang-35b/tree/a5b2da5b76589e95515ab7d16660b7c319fbaecf/dpo224)
 
 **同一句“可以”，什么时候只是愿意讨论，什么时候已经答应？** 这套训练让模型先根据记忆、场景、对方发言和简短分析写出角色的心理，再决定说出口的话。训练目标包括接住来话、尊重已知事实、保留角色口吻。只将“发言”交给聊天界面。上游负责检索和分析。

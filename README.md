@@ -1,5 +1,7 @@
 # 小庄 · 庄方宜对话模型
 
+**Hugging Face** · [35B DPO224](https://huggingface.co/lougic/Xiaozhuang-35B-DPO224-LoRA) · [逐层专家图与模型下载](https://2485384996-bit.github.io/xiaozhuang-14.51b/)
+
 **DPO224 发布资料** · [下载、校验与同题比较](releases/dpo224/) · [English guide and training results](releases/dpo224/README.en.md)
 
 从 4,708 条监督样本到六轮偏好实验，发布目录提供逐步训练指标、可复算脚本和一套新写的同题输入。

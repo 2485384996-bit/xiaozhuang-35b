@@ -1,5 +1,7 @@
 # Xiaozhuang 35B · DPO224 character dialogue
 
+[Hugging Face](https://huggingface.co/lougic/Xiaozhuang-35B-DPO224-LoRA) · [Download DPO224 · PEFT](https://huggingface.co/lougic/Xiaozhuang-35B-DPO224-LoRA/resolve/b46ae88d7cb19e6531f7e7500649209b7f79c64c/adapter_model.safetensors) · [GGUF LoRA](https://huggingface.co/lougic/Xiaozhuang-35B-DPO224-LoRA/resolve/b46ae88d7cb19e6531f7e7500649209b7f79c64c/xz224-r64-f16.gguf) · [Release files · dpo224](https://huggingface.co/lougic/Xiaozhuang-35B-DPO224-LoRA/tree/dpo224)
+
 [中文](README.md) · [Training traces](training.csv) · [Matched sampling](sampling.csv) · [Checksums](WEIGHTS.sha256) · [Original training code](https://github.com/2485384996-bit/xiaozhuang-35b/tree/a5b2da5b76589e95515ab7d16660b7c319fbaecf/dpo224)
 
 **Is someone open to discussing a plan, or have they already agreed to it?** The training asks the model to read memory, scene, the other speaker's turn and a short analysis. It writes a character note, then chooses what to say aloud. The aim is to answer the actual request, respect known facts and keep the character's voice. Only the spoken section belongs in the chat interface. Retrieval and scene analysis happen upstream.
