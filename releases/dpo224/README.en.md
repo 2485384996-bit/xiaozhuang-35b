@@ -28,6 +28,22 @@ python dialogue.py --case 1
 
 The script tokenizes only the body of [three new scenes](examples.json). It adds [fixed IDs](prompt.json), checks the input hash and generates greedily for up to 256 new tokens. It rejects incomplete replies, duplicate headings and missing stops. This release audit verified input IDs, weight hashes, tensor names and shapes. We did not reload the full 35B for a fresh generation run.
 
+## Do the PEFT and GGUF files contain the same adapter?
+
+Both formats encode 130 LoRA pairs with rank 64 and α = 128. We checked all **57,016,320 coefficients**. Casting 170 of the 260 factors from F32 to F16 reproduced their GGUF bytes directly. The other 90 required three layout changes in each of the 30 linear-attention layers.
+
+- For the QKV B factor, keep Q and K in place and reorder only the V rows.
+- Reorder the rows of the gate B factor and the columns of the output A factor.
+- In all three cases, the 32 heads have 128 channels each. Pack the even-numbered heads first, followed by the odd ones, with IDs starting at zero. To reproduce the order, split the head axis into 16 × 2 and swap these two axes.
+
+After reordering, all 260 F16 payloads matched the released GGUF byte for byte. Across the concatenated factors, the L2 norm of the rounding error divided by the original F32 norm was **0.0210%**. The maximum absolute error was 7.6294 × 10⁻⁶. These numbers measure factor rounding. Generated text also depends on base precision, backend and sampling.
+
+Put both files beside the [checker](check_lora_layout.py) and use Python 3.10+ with NumPy. The script verifies both file digests and compares every matrix without loading a base model.
+
+```bash
+python check_lora_layout.py adapter_model.safetensors xz224-r64-f16.gguf
+```
+
 ## From demonstrations to preferences
 
 The supervised pool contained 4,708 demonstrations, with 4,567 for training and 141 for validation at rank 64. Ranks 16, 32 and 64 were explored. Preference training used rank 64. The first three runs started separately from that checkpoint. Later runs continued along 170 → 184 → 187 → 224. These are experiment IDs. Data overlap across runs.
